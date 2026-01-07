@@ -1,0 +1,81 @@
+<div
+    class="flex flex-col md:flex-row items-center justify-between gap-6 bg-white p-6 my-7 rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-300">
+    <div class="flex flex-row items-center justify-between gap-6">
+
+        @if (isAllOrders) {
+        <div
+            class="flex items-center justify-center w-14 h-14 font-bold rounded-xl bg-main/10 text-main text-2xl shadow-sm hover:bg-main hover:text-white transition-all duration-300">
+
+            {{index + 1}}
+
+        </div>
+        }
+
+        <div class="text-left flex-1">
+            <h2 class="text-2xl font-bold text-gray-800">Order id <span
+                    class="text-[1.5rem] font-normal">#{{order.id}}</span>
+            </h2>
+            <div class="flex gap-3 my-2">
+                <p
+                    class=" rounded-l-full rounded-r-full  bg-main/10 text-main w-fit px-3 py-1.5 shadow-sm hover:bg-main hover:text-white transition-all duration-300">
+                    {{order.paymentMethodType}}
+                </p>
+                @if (order.isPaid) {
+                <p
+                    class=" rounded-l-full rounded-r-full bg-green-100 text-green-600 w-fit px-3 py-1.5 shadow-sm hover:bg-green-600 hover:text-white transition-all duration-300">
+                    Paid
+                </p>
+                } @else if (!order.isPaid) {
+                <p
+                    class=" rounded-l-full rounded-r-full bg-red-100 text-red-600 w-fit px-3 py-1.5 shadow-sm hover:bg-red-600 hover:text-white transition-all duration-300">
+                    Unpaid
+                </p>
+                }
+                @if (order.isDelivered) {
+                <p
+                    class=" rounded-l-full rounded-r-full bg-green-100 text-green-600 w-fit px-3 py-1.5 shadow-sm hover:bg-green-600 hover:text-white transition-all duration-300">
+                    Received
+                </p>
+                } @else if (!order.isDelivered) {
+                <p
+                    class=" rounded-l-full rounded-r-full bg-red-100 text-red-600 w-fit px-3 py-1.5 shadow-sm hover:bg-red-600 hover:text-white transition-all duration-300">
+                    Not Received
+                </p>
+                }
+            </div>
+            <div class="my-2">
+                <p class="text-gray-900 text-sm tracking-wide">
+                    <i class="fa-regular fa-calendar"></i>
+                    Purchased on: {{ order.createdAt| date:'mediumDate' }} at {{ order.createdAt| date:'shortTime' }}
+                </p>
+                <p class="text-gray-900 text-sm tracking-wide">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    Paid on: {{ order.paidAt| date:'mediumDate' }} at {{ order.paidAt| date:'shortTime' }}
+                </p>
+                <p class="text-gray-900 text-sm tracking-wide">
+                    <i class="fa-solid fa-cart-arrow-down"></i>
+                    {{order.cartItems.length}} items
+                </p>
+            </div>
+
+        </div>
+
+
+    </div>
+
+    @if (isAllOrders) {
+    <div class=" w-full md:w-fit">
+        <button [routerLink]="['/order-details/', order.id]"
+            class="bg-main text-white px-5 py-2 w-full rounded-lg shadow-md hover:bg-main/80 transition-all duration-400 cursor-pointer">
+            Show order details
+        </button>
+
+    </div>
+    } @else if (!isAllOrders) {
+    <button routerLink="/allorders"
+        class="bg-main text-white px-5 py-2 rounded-lg shadow-md hover:bg-main/80 transition-all duration-400 cursor-pointer">
+        <i class="fa-solid fa-arrow-right-from-bracket rotate-180 mr-2"></i>
+        Back to all orders
+    </button>
+    }
+</div>

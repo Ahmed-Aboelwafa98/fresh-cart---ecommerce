@@ -1,0 +1,47 @@
+<div class="flex items-center gap-6 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
+
+    <div class="flex-shrink-0 w-24 h-24 overflow-hidden rounded-lg">
+        <img [src]="product.product.imageCover" [alt]="product.product.title" class="w-full h-full object-cover">
+    </div>
+
+
+    <div class="flex-1 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex-1 pr-2 sm:pr-0">
+            <h2 class="text-xl font-semibold text-gray-900">{{product.product.title}}</h2>
+            <span class="text-md font-medium text-main mt-1 block">Price: {{product.price}} EGP</span>
+            <button (click)="onRemoveItem()" class="flex items-center gap-2 px-3 py-2 mt-2 text-sm font-semibold text-red-600 bg-red-50 
+         rounded-lg hover:bg-red-100 hover:text-red-700 transition-all duration-300 
+         shadow-sm hover:shadow-md cursor-pointer" title="Remove Item">
+                <i class="fa fa-trash text-base"></i>
+                Remove
+            </button>
+        </div>
+
+        <div class="flex items-center gap-4 ">
+
+            <div class="flex items-center gap-2">
+                <button (click)="onChangeCount(product.count + 1)"
+                    class="bg-main text-white w-8 h-8 cursor-pointer rounded-full flex items-center justify-center text-lg font-bold hover:bg-main/80 transition focus:outline-none focus:ring-2 focus:ring-main/50">
+                    +
+                </button>
+                <span class="px-2 text-lg font-medium">{{product.count}}</span>
+                <button (click)="onChangeCount(product.count - 1)"
+                    class="bg-gray-200 text-gray-800 w-8 h-8 cursor-pointer rounded-full flex items-center justify-center text-lg font-bold hover:bg-gray-300 transition focus:outline-none focus:ring-2 focus:ring-gray-300/50">
+                    -
+                </button>
+            </div>
+
+            <div class="w-32  text-center pr-3 sm:pr-0">
+                <h4 class="text-sm font-medium text-gray-500">Total Price</h4>
+                <span class="text-lg font-semibold text-main">
+                    {{ product.count * product.price }} EGP
+                </span>
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+</div>

@@ -1,0 +1,9 @@
+@if (isLoading) {
+<app-order-details-title [user]="user"></app-order-details-title>
+
+<app-order-item [order]="order" [isAllOrders]="false"></app-order-item>
+
+<app-order-details-item [order]="order"></app-order-details-item>
+} @else {
+<app-spinner></app-spinner>
+}

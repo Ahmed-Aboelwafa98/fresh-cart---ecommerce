@@ -1,0 +1,46 @@
+
+  .my-pagination ::ng-deep .ngx-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .my-pagination ::ng-deep .ngx-pagination a,
+  .my-pagination ::ng-deep .ngx-pagination button {
+    color: #4b5563;
+    background-color: #f3f4f6; 
+    border: 1px solid #d1d5db; 
+    border-radius: 6px;
+    padding: 8px 14px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  /* Hover effect */
+  .my-pagination ::ng-deep .ngx-pagination a:hover,
+  .my-pagination ::ng-deep .ngx-pagination button:hover {
+    background-color: var(--color-main);
+    color: white;
+    border-color: var(--color-main);
+  }
+
+  /* Active/current page */
+  .my-pagination ::ng-deep .ngx-pagination .current {
+    background-color: var(--color-main);
+    color: white;
+    border-color: var(--color-main);
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 5px 12px;
+  }
+
+  /* Disabled buttons (e.g., previous/next when not available) */
+  .my-pagination ::ng-deep .ngx-pagination .disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+

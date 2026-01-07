@@ -1,0 +1,18 @@
+@if (isRes) {
+<div class="mt-10">
+    <div class="p-2 pl-7 bg-main rounded-tl-xl rounded-tr-xl">
+        <h2 class="text-2xl font-bold text-white">All Orders</h2>
+    </div>
+    @if (orders.length != 0) {
+    <div class="flex flex-col gap-7 p-7 bg-gray-100 rounded-bl-xl rounded-br-xl">
+        @for (order of orders; track order._id) {
+        <app-order-item [index]="$index" [order]="order" [isAllOrders]="true"></app-order-item>
+        }
+    </div>
+    } @else {
+    <app-empty-orders></app-empty-orders>
+    }
+</div>
+} @else {
+<app-spinner></app-spinner>
+}

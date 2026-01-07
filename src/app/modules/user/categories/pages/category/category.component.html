@@ -1,0 +1,13 @@
+@if (categoryList.length != 0) {
+<app-category-brand-title [title]="'Categories'" [type]="'category'"></app-category-brand-title>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+    @for (category of categoryList; track $index) {
+    <app-category-item [category]="category"></app-category-item>
+    }
+
+</div>
+}@else {
+<app-spinner></app-spinner>
+}

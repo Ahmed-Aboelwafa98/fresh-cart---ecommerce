@@ -1,0 +1,25 @@
+@if (products.length != 0) {
+<section>
+
+    <app-title [title]="'Explore Our Products'"
+        [description]="'Discover top-quality items selected to match your needs and style. Find what you love and make it yours today!'"></app-title>
+
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        @for (product of products | paginate: { id: 'foo',
+        itemsPerPage: pageSize,
+        currentPage: p,
+        totalItems: total } ; track $index) {
+        <app-product-card [product]="product" [productWishlist]="productWishlistId.includes(product._id)"
+            (changeWishlist)="changeWishlist($event)" (addToCart)="addToCart($event)"></app-product-card>
+        }
+    </div>
+
+    <div class="flex justify-end my-10 ">
+        <pagination-controls class="my-pagination" id="foo" (pageChange)="getAllProducts($event)">
+        </pagination-controls>
+    </div>
+
+</section>
+} @else {
+<app-spinner></app-spinner>
+}

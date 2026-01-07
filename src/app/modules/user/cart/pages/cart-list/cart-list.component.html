@@ -1,0 +1,58 @@
+@if (isRes) {
+@if (cartDetails.numOfCartItems !=0 ) {
+<section class="bg-gray-50 rounded-2xl shadow-xl p-8  mx-auto mb-12">
+
+    <div class="flex flex-col md:flex-row items-center justify-between mb-8 pb-4 border-b border-gray-200">
+        <div class="flex flex-col items-center justify-center md:block">
+            <h1 class="text-3xl font-bold text-gray-800">Shopping Cart</h1>
+            <p class="mt-2">You’ve got <span class="text-main">{{cartDetails.numOfCartItems}} items</span> waiting in
+                your cart
+            </p>
+        </div>
+        <div class="mt-2 md:mt-0">
+            <p class="text-lg text-gray-600">
+                Total Cart Price:
+                <span class="font-bold text-main">{{cartDetails.data.totalCartPrice}}</span>
+                EGP
+            </p>
+            <button [routerLink]="['/address', cartDetails.cartId]"
+                class="w-full bg-gradient-to-r from-main to-main/80 text-white  py-2 rounded-lg font-semibold shadow-lg hover:from-main hover:to-main transition cursor-pointer">
+                Check Out
+            </button>
+        </div>
+    </div>
+
+    <div class="space-y-3">
+        @for (product of cartDetails.data.products; track $index) {
+        <div class="gap-6">
+            <app-cart-item (changeCount)="updateQuantity($event.id, $event.count)" (removeItem)="removeItem($event)"
+                [product]="product"></app-cart-item>
+        </div>
+        }
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:justify-between items-center mt-12 pt-6 border-t border-gray-200 gap-4">
+        <button routerLink="/products"
+            class="w-full sm:w-auto bg-gray-200 text-gray-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition cursor-pointer">
+            Continue Shopping
+        </button>
+        <div class="flex gap-5">
+            <button (click)="clearCart()"
+                class="w-full sm:w-auto bg-red-500 text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-red-600 transition cursor-pointer">
+                Clear Cart
+            </button>
+            <button [routerLink]="['/address', cartDetails.cartId]"
+                class="w-full sm:w-auto bg-gradient-to-r from-main to-main/80 text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:from-main hover:to-main transition cursor-pointer">
+                Check Out
+                <span class="ml-2">{{cartDetails.data.totalCartPrice}} EGP</span>
+            </button>
+        </div>
+    </div>
+</section>
+}
+@else {
+<app-empty-cart></app-empty-cart>
+}
+} @else {
+<app-spinner></app-spinner>
+}

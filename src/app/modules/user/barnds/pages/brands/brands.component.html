@@ -1,0 +1,16 @@
+@if (brandList.length != 0) {
+<div>
+    <app-category-brand-title [type]="'brand'" [title]="'Brands'"></app-category-brand-title>
+
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+        @for (brand of brandList; track $index) {
+        <app-brand-item [brand]="brand"></app-brand-item>
+        }
+
+    </div>
+</div>
+} @else {
+<app-spinner></app-spinner>
+}

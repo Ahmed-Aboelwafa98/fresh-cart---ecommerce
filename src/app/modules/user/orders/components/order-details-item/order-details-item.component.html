@@ -1,0 +1,98 @@
+<section class="flex flex-col xl:flex-row gap-4">
+    <div class="flex-1 bg-gray-100 rounded-bl-2xl rounded-br-2xl">
+        <div class="p-2 bg-main rounded-tl-lg rounded-tr-lg">
+            <p class="text-white font-bold">{{order.cartItems.length}} items</p>
+        </div>
+        <div class="px-4  ">
+            @for (cart of order.cartItems; track cart._id) {
+            <div
+                class="flex flex-col md:flex-row items-center justify-between gap-6 bg-white p-6 my-5 rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-300">
+                <div class="flex flex-row items-center justify-between gap-6">
+
+                    <div class="flex items-center justify-center w-24 h-24 font-bold rounded-xl shadow-sm">
+
+                        <img class="w-full" [src]="cart.product.imageCover" [alt]="cart.product.title">
+
+                    </div>
+
+
+                    <div class="text-left flex-1">
+                        <h2 class="text-2xl font-bold text-gray-800">
+                            <span class="text-[1.5rem] font-normal">{{cart.product.title}}</span>
+                        </h2>
+                        <div class=" my-2">
+                            <p class="text-amber-400">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="ml-1 text-gray-700">{{cart.product.ratingsAverage}}</span>
+                            </p>
+
+                        </div>
+                        <div class="my-2">
+
+                            <p class="text-gray-900 text-sm tracking-wide">
+                                <i class="fa-solid fa-cart-arrow-down"></i>
+                                {{cart.count}} items
+                            </p>
+                        </div>
+                        <div class="my-2">
+
+                            <p class="text-gray-900 text-sm tracking-wide">
+                                Price {{cart.price}} EGP
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                </div>
+                <div class="text-center ">
+                    <p class="text-2xl font-bold">Total Price</p>
+                    <p class="font-black text-main">{{cart.count * cart.price}} EGP</p>
+                </div>
+
+            </div>
+            }
+        </div>
+    </div>
+    <div class="">
+        <div class="bg-gray-100 sm:min-w-lg rounded-bl-lg rounded-br-lg">
+            <div class="p-2 bg-main rounded-tl-lg rounded-tr-lg">
+                <p class="text-white font-bold">User information</p>
+            </div>
+            <div class="p-4">
+                <div>
+                    <p class="text-gray500 font-bold">Name</p>
+                    <p class="text-gray800 font-bold">{{order.user.name}}</p>
+                </div>
+                <div class="my-2">
+                    <p class="text-gray500 font-bold">Email</p>
+                    <p class="text-gray800 font-bold">{{order.user.email}}</p>
+                </div>
+                <div>
+                    <p class="text-gray500 font-bold">Phone</p>
+                    <p class="text-gray800 font-bold">{{order.user.phone || 'no phone'}}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gray-100 sm:min-w-lg my-4  rounded-bl-lg rounded-br-lg">
+            <div class="p-2 bg-main rounded-tl-lg rounded-tr-lg">
+                <p class="text-white font-bold">Shipping Address</p>
+            </div>
+            <div class="p-4">
+                <div>
+                    <i class="fa-solid fa-house-user text-gray-500"></i>
+                    <span class="text-gray800 font-bold ml-2">{{order.shippingAddress.city}}</span>
+                </div>
+                <div class="my-2">
+                    <i class="fa-solid fa-house-crack text-gray-500"></i>
+                    <span class="text-gray800 font-bold ml-2">{{order.shippingAddress.details}}</span>
+                </div>
+                <div>
+                    <i class="fa-solid fa-phone text-gray-500"></i>
+                    <span class="text-gray800 font-bold ml-2">{{order.user.phone || 'no phone'}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
